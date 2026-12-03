@@ -1,0 +1,11 @@
+[project]
+name = "mlopse2e"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "joblib>=1.6.0",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.9.1",
+]
