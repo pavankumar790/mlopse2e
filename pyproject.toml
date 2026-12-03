@@ -7,5 +7,12 @@ requires-python = ">=3.11"
 dependencies = [
     "joblib>=1.6.0",
     "pandas>=3.1.2",
+    "pymongo>=4.20.2",
+    "python-dotenv>=1.2.4",
     "scikit-learn>=1.9.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
 ]

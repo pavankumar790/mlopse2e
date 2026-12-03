@@ -1,0 +1,50 @@
+
+name: ML Pipeline
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.python-version'
+      - '.github/workflows/**'
+
+  workflow_dispatch:
+
+jobs:
+  train-model:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Train ML model
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+        run: uv run python -m src.train
+
+      - name: Run tests
+        run: uv run pytest -v
+
+      - name: Upload trained model
+        uses: actions/upload-artifact@v4
+        with:
+          name: vehicle-insurance-model
+          path: artifacts/model.joblib
+          if-no-files-found: error

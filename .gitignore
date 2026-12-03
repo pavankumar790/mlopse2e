@@ -20,3 +20,6 @@ artifacts/*.joblib
 
 # Dataset
 data/*.csv
+
+
+.env
